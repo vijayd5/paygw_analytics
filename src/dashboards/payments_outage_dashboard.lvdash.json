@@ -1,0 +1,1182 @@
+{
+  "datasets": [
+    {
+      "name": "ds_sales",
+      "displayName": "Daily sales metrics",
+      "asset_name": "paygw.payments_gold.sales_revenue_metrics"
+    },
+    {
+      "name": "ds_health",
+      "displayName": "Gateway health metrics",
+      "asset_name": "paygw.payments_gold.payment_health_metrics"
+    },
+    {
+      "name": "ds_outage",
+      "displayName": "Deduplicated outage metrics",
+      "asset_name": "paygw.payments_gold.outage_impact_metrics"
+    },
+    {
+      "name": "ds_recovery",
+      "displayName": "Incident recovery window",
+      "queryLines": [
+        "SELECT gateway, hour_timestamp, TO_DATE(hour_timestamp) AS payment_date,\n",
+        "       attempts, failures, failure_rate\n",
+        "FROM gateway_health_hourly\n",
+        "WHERE hour_timestamp BETWEEN TIMESTAMP '2026-09-24 09:00:00' AND TIMESTAMP '2026-09-24 16:00:00'\n",
+        "ORDER BY hour_timestamp, gateway"
+      ]
+    },
+    {
+      "name": "ds_enterprise",
+      "displayName": "Enterprise outage customer detail",
+      "queryLines": [
+        "WITH impact_status AS (\n",
+        "  SELECT customer_id,\n",
+        "         MAX(CASE WHEN downgraded THEN 1 ELSE 0 END) AS downgraded\n",
+        "  FROM customer_outage_impact\n",
+        "  GROUP BY customer_id\n",
+        ")\n",
+        "SELECT\n",
+        "  o.order_date,\n",
+        "  COALESCE(o.region, 'Unknown') AS region,\n",
+        "  o.gateway,\n",
+        "  o.customer_id,\n",
+        "  SUM(CASE WHEN o.has_nimbus_failure = 1 AND o.has_any_success = 0 THEN 1 ELSE 0 END) AS failed_orders,\n",
+        "  SUM(CASE WHEN o.has_nimbus_failure = 1 AND o.has_any_success = 0 THEN o.order_amount ELSE 0 END) AS lost_revenue,\n",
+        "  CASE WHEN i.customer_id IS NULL THEN 'Not reported'\n",
+        "       WHEN i.downgraded = 1 THEN 'Yes' ELSE 'No' END AS downgrade_status\n",
+        "FROM outage_order_outcomes_base o\n",
+        "LEFT JOIN impact_status i ON o.customer_id = i.customer_id\n",
+        "WHERE o.tier = 'Enterprise'\n",
+        "  AND o.order_date BETWEEN :outage_date.min AND :outage_date.max\n",
+        "  AND (size(:region_filter) = 0 OR array_contains(:region_filter, COALESCE(o.region, 'Unknown')))\n",
+        "  AND (size(:gateway_filter) = 0 OR array_contains(:gateway_filter, o.gateway))\n",
+        "GROUP BY o.order_date, COALESCE(o.region, 'Unknown'), o.gateway, o.customer_id, i.customer_id, i.downgraded\n",
+        "ORDER BY lost_revenue DESC, o.customer_id\n",
+        "LIMIT 10"
+      ],
+      "parameters": [
+        {
+          "keyword": "outage_date",
+          "displayName": "Outage date",
+          "dataType": "DATE",
+          "complexType": "RANGE",
+          "defaultSelection": {
+            "range": {
+              "dataType": "DATE",
+              "min": {
+                "value": "now-12M/M"
+              },
+              "max": {
+                "value": "now/M"
+              }
+            }
+          }
+        },
+        {
+          "keyword": "region_filter",
+          "displayName": "Region",
+          "dataType": "STRING",
+          "complexType": "MULTI",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": []
+            }
+          }
+        },
+        {
+          "keyword": "gateway_filter",
+          "displayName": "Gateway",
+          "dataType": "STRING",
+          "complexType": "MULTI",
+          "defaultSelection": {
+            "values": {
+              "dataType": "STRING",
+              "values": []
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1",
+      "layout": [
+        {
+          "widget": {
+            "name": "dashboard-title",
+            "multilineTextboxSpec": {
+              "lines": [
+                "# Payments Gateway Outage\n"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "dashboard-subtitle",
+            "multilineTextboxSpec": {
+              "lines": [
+                "Incident focus: Sep 24, 2026 UTC. The recovery chart is fixed to 09:00-16:00 UTC that day; date and gateway filters refine the other views. Outage losses count each unrecovered order once. Gold daily_sales revenue and lost-revenue figures retain their existing source definitions. Downgrade status comes from customer_outage_impact; missing matches are shown as Not reported."
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 1,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "filter-date-range",
+            "queries": [
+              {
+                "name": "sales-date",
+                "query": {
+                  "datasetName": "ds_sales",
+                  "fields": [
+                    {
+                      "name": "Sales Date",
+                      "expression": "`Sales Date`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "health-date",
+                "query": {
+                  "datasetName": "ds_health",
+                  "fields": [
+                    {
+                      "name": "Payment Date",
+                      "expression": "`Payment Date`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "outage-date",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "Outage Date",
+                      "expression": "`Outage Date`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "enterprise-date",
+                "query": {
+                  "datasetName": "ds_enterprise",
+                  "parameters": [
+                    {
+                      "name": "outage_date",
+                      "keyword": "outage_date"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-date-range-picker",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Sales Date",
+                    "queryName": "sales-date"
+                  },
+                  {
+                    "fieldName": "Payment Date",
+                    "queryName": "health-date"
+                  },
+                  {
+                    "fieldName": "Outage Date",
+                    "queryName": "outage-date"
+                  },
+                  {
+                    "parameterName": "outage_date",
+                    "queryName": "enterprise-date"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Date range"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter-region",
+            "queries": [
+              {
+                "name": "outage-region",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "enterprise-region",
+                "query": {
+                  "datasetName": "ds_enterprise",
+                  "parameters": [
+                    {
+                      "name": "region_filter",
+                      "keyword": "region_filter"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Region",
+                    "displayName": "Region",
+                    "queryName": "outage-region"
+                  },
+                  {
+                    "parameterName": "region_filter",
+                    "queryName": "enterprise-region"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Region"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "filter-gateway",
+            "queries": [
+              {
+                "name": "health-gateway",
+                "query": {
+                  "datasetName": "ds_health",
+                  "fields": [
+                    {
+                      "name": "Gateway",
+                      "expression": "`Gateway`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "outage-gateway",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "Gateway",
+                      "expression": "`Gateway`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "recovery-gateway",
+                "query": {
+                  "datasetName": "ds_recovery",
+                  "fields": [
+                    {
+                      "name": "gateway",
+                      "expression": "`gateway`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              },
+              {
+                "name": "enterprise-gateway",
+                "query": {
+                  "datasetName": "ds_enterprise",
+                  "parameters": [
+                    {
+                      "name": "gateway_filter",
+                      "keyword": "gateway_filter"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "filter-multi-select",
+              "encodings": {
+                "fields": [
+                  {
+                    "fieldName": "Gateway",
+                    "displayName": "Gateway",
+                    "queryName": "health-gateway"
+                  },
+                  {
+                    "fieldName": "Gateway",
+                    "displayName": "Outage gateway",
+                    "queryName": "outage-gateway"
+                  },
+                  {
+                    "fieldName": "gateway",
+                    "displayName": "Recovery gateway",
+                    "queryName": "recovery-gateway"
+                  },
+                  {
+                    "parameterName": "gateway_filter",
+                    "queryName": "enterprise-gateway"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gateway"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 2,
+            "width": 4,
+            "height": 2
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-gold-revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_sales",
+                  "fields": [
+                    {
+                      "name": "measure(Revenue)",
+                      "expression": "MEASURE(`Revenue`)"
+                    },
+                    {
+                      "name": "Sales Date",
+                      "expression": "`Sales Date`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Sales Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Revenue)",
+                  "displayName": "Gold Revenue",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "Sales Date"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Gold Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 4,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_sales",
+                  "fields": [
+                    {
+                      "name": "measure(Orders)",
+                      "expression": "MEASURE(`Orders`)"
+                    },
+                    {
+                      "name": "Sales Date",
+                      "expression": "`Sales Date`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Sales Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Orders)",
+                  "displayName": "Orders",
+                  "format": {
+                    "type": "number-plain",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 0
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "Sales Date"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Orders"
+              }
+            }
+          },
+          "position": {
+            "x": 2,
+            "y": 4,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-failure-rate",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_health",
+                  "fields": [
+                    {
+                      "name": "measure(Payment Failure Rate)",
+                      "expression": "MEASURE(`Payment Failure Rate`)"
+                    },
+                    {
+                      "name": "Payment Date",
+                      "expression": "`Payment Date`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Payment Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Payment Failure Rate)",
+                  "displayName": "Payment Failure Rate",
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "Payment Date"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Payment Failure Rate"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 4,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-lost-revenue",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "measure(Lost Revenue)",
+                      "expression": "MEASURE(`Lost Revenue`)"
+                    },
+                    {
+                      "name": "Outage Date",
+                      "expression": "`Outage Date`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Outage Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Lost Revenue)",
+                  "displayName": "Lost Revenue",
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "period": {
+                  "fieldName": "Outage Date"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Unrecovered Lost Revenue"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 4,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-failed-orders",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "measure(Failed Orders)",
+                      "expression": "MEASURE(`Failed Orders`)"
+                    },
+                    {
+                      "name": "Outage Date",
+                      "expression": "`Outage Date`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Outage Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Failed Orders)",
+                  "displayName": "Unrecovered Failed Orders"
+                },
+                "period": {
+                  "fieldName": "Outage Date"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Unrecovered Failed Orders"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 4,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "kpi-affected-enterprise",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "measure(Affected Enterprise Customers)",
+                      "expression": "MEASURE(`Affected Enterprise Customers`)"
+                    },
+                    {
+                      "name": "Outage Date",
+                      "expression": "`Outage Date`"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Outage Date`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "measure(Affected Enterprise Customers)",
+                  "displayName": "Affected Enterprise Customers"
+                },
+                "period": {
+                  "fieldName": "Outage Date"
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Affected Enterprise Customers"
+              }
+            }
+          },
+          "position": {
+            "x": 10,
+            "y": 4,
+            "width": 2,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "gateway-health-header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Gateway health and recovery"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "hourly-failure-by-gateway",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_health",
+                  "fields": [
+                    {
+                      "name": "Payment Hour",
+                      "expression": "`Payment Hour`"
+                    },
+                    {
+                      "name": "Gateway",
+                      "expression": "`Gateway`"
+                    },
+                    {
+                      "name": "measure(Payment Failure Rate)",
+                      "expression": "MEASURE(`Payment Failure Rate`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "ASC",
+                      "expression": "`Payment Hour`"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "Payment Hour",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Payment Failure Rate)",
+                  "displayName": "Failure rate",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Gateway",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "annotations": [
+                {
+                  "type": "vertical-line",
+                  "encodings": {
+                    "x": {
+                      "dataValue": "2026-09-24T11:00:00.000",
+                      "dataType": "DATETIME"
+                    },
+                    "label": {
+                      "value": "NimbusPay spike"
+                    },
+                    "color": {
+                      "value": {
+                        "hex": "#D55E00"
+                      }
+                    }
+                  }
+                }
+              ],
+              "frame": {
+                "showTitle": true,
+                "title": "Hourly payment failure rate by gateway",
+                "showDescription": true,
+                "description": "Failure rate is failed attempts divided by total attempts; the vertical marker identifies the observed NimbusPay spike."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "recovery-trend",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_recovery",
+                  "fields": [
+                    {
+                      "name": "hour_timestamp",
+                      "expression": "`hour_timestamp`"
+                    },
+                    {
+                      "name": "gateway",
+                      "expression": "`gateway`"
+                    },
+                    {
+                      "name": "failure_rate",
+                      "expression": "`failure_rate`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "hour_timestamp",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "failure_rate",
+                  "displayName": "Failure rate",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-percent",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 1
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "gateway",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "annotations": [
+                {
+                  "type": "vertical-line",
+                  "encodings": {
+                    "x": {
+                      "dataValue": "2026-09-24T15:00:00.000",
+                      "dataType": "DATETIME"
+                    },
+                    "label": {
+                      "value": "Recovery"
+                    },
+                    "color": {
+                      "value": {
+                        "hex": "#009E73"
+                      }
+                    }
+                  }
+                }
+              ],
+              "frame": {
+                "showTitle": true,
+                "title": "Incident-day recovery trend",
+                "showDescription": true,
+                "description": "Zoomed to Sep 24, 2026, 09:00-16:00 UTC. NimbusPay failure rate returns to 0% at 15:00."
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 8,
+            "width": 6,
+            "height": 5
+          }
+        },
+        {
+          "widget": {
+            "name": "outage-impact-header",
+            "multilineTextboxSpec": {
+              "lines": [
+                "## Outage impact"
+              ]
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 13,
+            "width": 12,
+            "height": 1
+          }
+        },
+        {
+          "widget": {
+            "name": "lost-revenue-region-tier",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_outage",
+                  "fields": [
+                    {
+                      "name": "Region",
+                      "expression": "`Region`"
+                    },
+                    {
+                      "name": "Tier",
+                      "expression": "`Tier`"
+                    },
+                    {
+                      "name": "measure(Lost Revenue)",
+                      "expression": "MEASURE(`Lost Revenue`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "MEASURE(`Lost Revenue`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "Region",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "value"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "measure(Lost Revenue)",
+                  "displayName": "Lost revenue",
+                  "scale": {
+                    "type": "quantitative"
+                  },
+                  "format": {
+                    "type": "number-currency",
+                    "currencyCode": "USD",
+                    "abbreviation": "compact",
+                    "decimalPlaces": {
+                      "type": "max",
+                      "places": 2
+                    }
+                  }
+                },
+                "color": {
+                  "fieldName": "Tier",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Unrecovered lost revenue by region and tier",
+                "showDescription": true,
+                "description": "Each order is counted once after deduplicating NimbusPay retries."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 12,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "top-enterprise-customers",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "ds_enterprise",
+                  "fields": [
+                    {
+                      "name": "customer_id",
+                      "expression": "`customer_id`"
+                    },
+                    {
+                      "name": "order_date",
+                      "expression": "`order_date`"
+                    },
+                    {
+                      "name": "region",
+                      "expression": "`region`"
+                    },
+                    {
+                      "name": "gateway",
+                      "expression": "`gateway`"
+                    },
+                    {
+                      "name": "failed_orders",
+                      "expression": "`failed_orders`"
+                    },
+                    {
+                      "name": "lost_revenue",
+                      "expression": "`lost_revenue`"
+                    },
+                    {
+                      "name": "downgrade_status",
+                      "expression": "`downgrade_status`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "customer_id",
+                    "displayName": "Enterprise customer"
+                  },
+                  {
+                    "fieldName": "order_date",
+                    "displayName": "Outage date"
+                  },
+                  {
+                    "fieldName": "region",
+                    "displayName": "Region"
+                  },
+                  {
+                    "fieldName": "gateway",
+                    "displayName": "Gateway"
+                  },
+                  {
+                    "fieldName": "failed_orders",
+                    "displayName": "Unrecovered failed orders"
+                  },
+                  {
+                    "fieldName": "lost_revenue",
+                    "displayName": "Lost revenue",
+                    "format": {
+                      "type": "number-currency",
+                      "currencyCode": "USD",
+                      "abbreviation": "compact",
+                      "decimalPlaces": {
+                        "type": "max",
+                        "places": 2
+                      }
+                    }
+                  },
+                  {
+                    "fieldName": "downgrade_status",
+                    "displayName": "Downgraded"
+                  }
+                ]
+              },
+              "frame": {
+                "showTitle": true,
+                "title": "Top impacted enterprise customers",
+                "showDescription": true,
+                "description": "Ranked by deduplicated lost revenue. Downgrade status is reported separately from customer_outage_impact."
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 20,
+            "width": 12,
+            "height": 7
+          }
+        }
+      ]
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "canvasBackgroundColor": {
+        "light": "#FCFCFC",
+        "dark": "#1F272D"
+      },
+      "widgetBackgroundColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "widgetBorderColor": {
+        "light": "#FFFFFF",
+        "dark": "#11171C"
+      },
+      "fontColor": {
+        "light": "#11171C",
+        "dark": "#E8ECF0"
+      },
+      "selectionColor": {
+        "light": "#2272B4",
+        "dark": "#8ACAFF"
+      },
+      "visualizationColors": [
+        "#0072B2",
+        "#E69F00",
+        "#009E73",
+        "#CC79A7",
+        "#D55E00",
+        "#56B4E9",
+        "#F0E442"
+      ],
+      "widgetHeaderAlignment": "LEFT"
+    }
+  }
+}

@@ -1,0 +1,120 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 960 680] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 7344 >>
+stream
+q 1 1 1 rg 0 0 960 680 re f Q
+BT /F2 20 Tf 0.071 0.188 0.290 rg 1 0 0 1 36.0 645.0 Tm (Step 4 - Orchestration and Incremental Load) Tj ET
+BT /F1 9.5 Tf 0.322 0.396 0.475 rg 1 0 0 1 36.0 625.0 Tm (Append-only 2026-10-23 files -> manual incremental pipeline update -> verified Gold outputs and one open fact-table gap) Tj ET
+q 1.000 0.969 0.902 rg 0.839 0.663 0.306 RG 1.1 w 36 566 888 42 re B Q
+BT /F2 10 Tf 0.439 0.298 0.000 rg 1 0 0 1 46.0 589.0 Tm (Baseline correction before the add-day run) Tj ET
+BT /F1 8.5 Tf 0.357 0.294 0.176 rg 1 0 0 1 46.0 572.0 Tm (Initial baseline failed: ROW_NUMBER\(\) is unsupported on streaming Silver DataFrames. Replaced with SELECT DISTINCT; corrected baseline) Tj ET
+BT /F1 8.5 Tf 0.357 0.294 0.176 rg 1 0 0 1 46.0 561.0 Tm (succeeded.) Tj ET
+q 0.933 0.961 0.988 rg 0.400 0.522 0.639 RG 1.1 w 40 438 200 98 re B Q
+BT /F2 11 Tf 0.086 0.196 0.310 rg 1 0 0 1 50.0 517.0 Tm (1. Generate one day) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 50.0 500.0 Tm (Local add-day mode for) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 50.0 489.0 Tm (2026-10-23.) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 50.0 476.0 Tm (520 orders; 548 payments; IDs) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 50.0 465.0 Tm (continue historical maxima.) Tj ET
+q 0.933 0.961 0.988 rg 0.400 0.522 0.639 RG 1.1 w 265 438 200 98 re B Q
+BT /F2 11 Tf 0.086 0.196 0.310 rg 1 0 0 1 275.0 517.0 Tm (2. Upload new files) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 275.0 500.0 Tm (Upload only the two) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 275.0 489.0 Tm (date-specific CSVs to the UC) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 275.0 478.0 Tm (landing volume.) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 275.0 465.0 Tm (No overwrite; historical files) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 275.0 454.0 Tm (remain.) Tj ET
+q 0.933 0.961 0.988 rg 0.400 0.522 0.639 RG 1.1 w 490 438 200 98 re B Q
+BT /F2 11 Tf 0.086 0.196 0.310 rg 1 0 0 1 500.0 517.0 Tm (3. Run incremental job) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 500.0 500.0 Tm (Manual job run 618328881535082) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 500.0 489.0 Tm (succeeded.) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 500.0 476.0 Tm (Pipeline update uses) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 500.0 465.0 Tm (full_refresh=false.) Tj ET
+q 0.933 0.961 0.988 rg 0.400 0.522 0.639 RG 1.1 w 715 438 200 98 re B Q
+BT /F2 11 Tf 0.086 0.196 0.310 rg 1 0 0 1 725.0 517.0 Tm (4. Bronze -> Silver) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 725.0 500.0 Tm (Bronze: 520 order rows / 548) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 725.0 489.0 Tm (payment rows.) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 725.0 476.0 Tm (Silver: 520 orders / 542) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 725.0 465.0 Tm (payments for the new date.) Tj ET
+q 0.337 0.451 0.561 RG 1.8 w 245 487.0 m 257 487.0 l S Q
+q 0.337 0.451 0.561 rg 257 487.0 m 250 491.0 l 250 483.0 l h f Q
+q 0.337 0.451 0.561 RG 1.8 w 470 487.0 m 482 487.0 l S Q
+q 0.337 0.451 0.561 rg 482 487.0 m 475 491.0 l 475 483.0 l h f Q
+q 0.337 0.451 0.561 RG 1.8 w 695 487.0 m 707 487.0 l S Q
+q 0.337 0.451 0.561 rg 707 487.0 m 700 491.0 l 700 483.0 l h f Q
+q 0.337 0.451 0.561 RG 1.8 w 815.0 438 m 815.0 395 l S Q
+q 0.337 0.451 0.561 rg 815.0 395 m 811.0 388 l 819.0 388 l h f Q
+q 0.337 0.451 0.561 RG 1.8 w 140.0 395 m 830.0 395 l S Q
+q 0.337 0.451 0.561 RG 1.8 w 140.0 395 m 140.0 355 l S Q
+q 0.337 0.451 0.561 rg 140.0 355 m 136.0 348 l 144.0 348 l h f Q
+q 0.337 0.451 0.561 RG 1.8 w 370.0 395 m 370.0 355 l S Q
+q 0.337 0.451 0.561 rg 370.0 355 m 366.0 348 l 374.0 348 l h f Q
+q 0.337 0.451 0.561 RG 1.8 w 600.0 395 m 600.0 355 l S Q
+q 0.337 0.451 0.561 rg 600.0 355 m 596.0 348 l 604.0 348 l h f Q
+q 0.337 0.451 0.561 RG 1.8 w 830.0 395 m 830.0 355 l S Q
+q 0.337 0.451 0.561 rg 830.0 355 m 826.0 348 l 834.0 348 l h f Q
+q 0.918 0.965 0.933 rg 0.365 0.612 0.439 RG 1.1 w 35 220 210 130 re B Q
+BT /F2 11 Tf 0.106 0.369 0.204 rg 1 0 0 1 45.0 331.0 Tm (Gold: daily_sales) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 45.0 314.0 Tm (61 rows total; one new date) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 45.0 303.0 Tm (row.) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 45.0 290.0 Tm (2026-10-23: 520 orders,) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 45.0 279.0 Tm (revenue 173,792.60, lost) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 45.0 268.0 Tm (revenue 3,205.51.) Tj ET
+q 0.918 0.965 0.933 rg 0.365 0.612 0.439 RG 1.1 w 265 220 210 130 re B Q
+BT /F2 11 Tf 0.106 0.369 0.204 rg 1 0 0 1 275.0 331.0 Tm (Gold: gateway_health_hourly) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 275.0 314.0 Tm (3,061 rows total; 49 hourly) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 275.0 303.0 Tm (aggregates for 2026-10-23.) Tj ET
+BT /F1 8.5 Tf 0.161 0.302 0.208 rg 1 0 0 1 275.0 290.0 Tm (New date verified in Gold.) Tj ET
+q 0.933 0.961 0.988 rg 0.400 0.522 0.639 RG 1.1 w 495 220 210 130 re B Q
+BT /F2 11 Tf 0.086 0.196 0.310 rg 1 0 0 1 505.0 331.0 Tm (Gold: customer_outage_impact) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 505.0 314.0 Tm (93 rows total after the) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 505.0 303.0 Tm (update.) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 505.0 290.0 Tm (The run log does not report a) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 505.0 279.0 Tm (new-day row delta for this) Tj ET
+BT /F1 8.5 Tf 0.200 0.255 0.333 rg 1 0 0 1 505.0 268.0 Tm (outage-specific output.) Tj ET
+q 0.992 0.925 0.925 rg 0.780 0.357 0.357 RG 1.1 w 725 220 210 130 re B Q
+BT /F2 11 Tf 0.549 0.145 0.145 rg 1 0 0 1 735.0 331.0 Tm (Gold: fact_orders - OPEN GAP) Tj ET
+BT /F1 8.5 Tf 0.396 0.184 0.184 rg 1 0 0 1 735.0 314.0 Tm (28,082 rows total; max date) Tj ET
+BT /F1 8.5 Tf 0.396 0.184 0.184 rg 1 0 0 1 735.0 303.0 Tm (2026-10-22; zero rows on) Tj ET
+BT /F1 8.5 Tf 0.396 0.184 0.184 rg 1 0 0 1 735.0 292.0 Tm (2026-10-23.) Tj ET
+BT /F1 8.5 Tf 0.396 0.184 0.184 rg 1 0 0 1 735.0 279.0 Tm (Silver-side join returns 548) Tj ET
+BT /F1 8.5 Tf 0.396 0.184 0.184 rg 1 0 0 1 735.0 268.0 Tm (rows; update log has no) Tj ET
+BT /F1 8.5 Tf 0.396 0.184 0.184 rg 1 0 0 1 735.0 257.0 Tm (WARN/ERROR.) Tj ET
+q 0.945 0.961 0.976 rg 0.471 0.565 0.647 RG 1.1 w 36 73 888 112 re B Q
+BT /F2 11 Tf 0.086 0.196 0.310 rg 1 0 0 1 46.0 166.0 Tm (Run outcome and safety boundary) Tj ET
+BT /F1 8.6 Tf 0.200 0.255 0.333 rg 1 0 0 1 46.0 149.0 Tm (Incremental run 618328881535082 and update 74078914-5cbd-47e3-9652-63e7002f8062 completed successfully; no pipeline WARN/ERROR events were) Tj ET
+BT /F1 8.6 Tf 0.200 0.255 0.333 rg 1 0 0 1 46.0 138.0 Tm (found.) Tj ET
+BT /F1 8.6 Tf 0.200 0.255 0.333 rg 1 0 0 1 46.0 125.0 Tm (Only dev was deployed; prod was validated only. No full refresh, table drop, or file deletion was performed.) Tj ET
+BT /F1 8.6 Tf 0.200 0.255 0.333 rg 1 0 0 1 46.0 112.0 Tm (Stage 4 verified Bronze, Silver, daily_sales, and gateway_health_hourly for the extra day. Keep the fact_orders gap open before treating) Tj ET
+BT /F1 8.6 Tf 0.200 0.255 0.333 rg 1 0 0 1 46.0 101.0 Tm (Gold as semantically complete.) Tj ET
+BT /F1 8 Tf 0.400 0.471 0.541 rg 1 0 0 1 36.0 34.0 Tm (Payments Lakehouse | Flow based on step4_installation_log.md | Stage 5 is not represented in this diagram) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7798
+%%EOF

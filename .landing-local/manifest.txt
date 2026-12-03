@@ -1,0 +1,9 @@
+mode=historical
+start_day=2026-08-24T00:00:00
+end_day=2026-10-22T00:00:00
+outage_start=2026-09-24T10:00:00
+outage_end=2026-09-24T15:00:00
+products_rows=40
+customers_rows=5000
+orders_rows=27297
+payments_rows=28832

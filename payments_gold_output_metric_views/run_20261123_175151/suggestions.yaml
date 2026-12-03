@@ -1,0 +1,149 @@
+metric_views:
+  - name: sales_revenue_metrics
+    source_table: paygw.payments_gold.daily_sales
+    rationale: "Daily-grain sales KPIs use the complete Gold date series through 2026-10-23. Preserve the existing Gold definitions and make their semantics explicit; do not mix this source with attempt-grain payment data."
+    dimensions:
+      - name: Sales Date
+        expr: sales_date
+        comment: "Calendar date for the daily sales aggregate."
+        display_name: Sales Date
+        synonyms: [Date, Order Date]
+      - name: Sales Month
+        expr: "DATE_TRUNC('MONTH', sales_date)"
+        comment: "Calendar month containing the sales date."
+        display_name: Sales Month
+        synonyms: [Month]
+    measures:
+      - name: Revenue
+        expr: SUM(revenue)
+        comment: "Sum of order amounts as defined by Gold daily_sales; the source does not restrict this measure to successfully settled payments."
+        display_name: Revenue
+        synonyms: [Sales Amount]
+      - name: Orders
+        expr: SUM(orders)
+        comment: "Number of orders as defined by Gold daily_sales."
+        display_name: Orders
+        synonyms: [Order Count]
+      - name: Gold Lost Revenue
+        expr: SUM(lost_revenue)
+        comment: "Gold daily_sales amount for orders with at least one failed payment attempt; the source does not exclude orders that later succeeded."
+        display_name: Gold Lost Revenue
+        synonyms: [Lost Revenue]
+
+  - name: payment_health_metrics
+    source_table: paygw.payments_gold.gateway_health_hourly
+    rationale: "Gateway-hour grain is the canonical source for total attempts, failed attempts, and a failure rate that safely re-aggregates as failures divided by attempts."
+    dimensions:
+      - name: Payment Hour
+        expr: hour_timestamp
+        comment: "UTC hour bucket for payment gateway activity."
+        display_name: Payment Hour
+        synonyms: [Hour, Hourly Timestamp]
+      - name: Payment Date
+        expr: "TO_DATE(hour_timestamp)"
+        comment: "UTC calendar date for the payment hour."
+        display_name: Payment Date
+        synonyms: [Date]
+      - name: Gateway
+        expr: gateway
+        comment: "Payment gateway associated with the hourly attempt and failure counts."
+        display_name: Gateway
+        synonyms: [Payment Provider]
+    measures:
+      - name: Payment Attempts
+        expr: SUM(attempts)
+        comment: "Total payment attempts, including retries."
+        display_name: Payment Attempts
+        synonyms: [Attempts]
+      - name: Failed Payment Attempts
+        expr: SUM(failures)
+        comment: "Payment attempts recorded as failed, including retries."
+        display_name: Failed Payment Attempts
+        synonyms: [Failed Attempts]
+      - name: Payment Failure Rate
+        expr: "MEASURE(`Failed Payment Attempts`) / MEASURE(`Payment Attempts`)"
+        comment: "Failed payment attempts divided by total attempts; recomputed from counts rather than averaging hourly rates."
+        display_name: Payment Failure Rate
+        synonyms: [Failure Rate]
+
+  - name: outage_impact_metrics
+    source_table: paygw.payments_gold.outage_order_outcomes_base
+    rationale: "Requires a Stage 5 helper view derived only from fact_orders. It collapses retries to one row per order in the configured NimbusPay outage window and records whether any payment succeeded, preventing retry fanout in failed-order and lost-revenue measures."
+    dimensions:
+      - name: Outage Date
+        expr: order_date
+        comment: "Calendar date of the order during the configured outage window."
+        display_name: Outage Date
+        synonyms: [Date, Order Date]
+      - name: Outage Hour
+        expr: order_hour
+        comment: "Hour of the order during the configured outage window."
+        display_name: Outage Hour
+        synonyms: [Hour]
+      - name: Region
+        expr: "COALESCE(region, 'Unknown')"
+        comment: "Customer region at order time; missing values are grouped as Unknown."
+        display_name: Region
+        synonyms: [Customer Region]
+      - name: Channel
+        expr: "COALESCE(channel, 'Unknown')"
+        comment: "Order channel; missing values are grouped as Unknown."
+        display_name: Channel
+        synonyms: [Sales Channel]
+      - name: Gateway
+        expr: gateway
+        comment: "Gateway that recorded a failed attempt in the configured outage; the proposed helper currently scopes this to NimbusPay."
+        display_name: Gateway
+        synonyms: [Payment Provider]
+      - name: Tier
+        expr: "COALESCE(tier, 'Unknown')"
+        comment: "Customer tier at order time; missing values are grouped as Unknown."
+        display_name: Tier
+        synonyms: [Customer Tier]
+      - name: Affected Customer ID
+        expr: customer_id
+        comment: "Synthetic customer identifier used to rank customers affected by a failed outage-window payment."
+        display_name: Affected Customer ID
+        synonyms: [Customer, Customer ID]
+    measures:
+      - name: Failed Orders
+        expr: "COUNT(1) FILTER (WHERE has_nimbus_failure = 1 AND has_any_success = 0)"
+        comment: "Unique orders with a failed NimbusPay attempt in the outage window and no successful payment attempt."
+        display_name: Failed Orders
+        synonyms: [Unrecovered Failed Orders]
+      - name: Lost Revenue
+        expr: "SUM(order_amount) FILTER (WHERE has_nimbus_failure = 1 AND has_any_success = 0)"
+        comment: "Order amount counted once for each outage-window order with a failed NimbusPay attempt and no successful payment attempt."
+        display_name: Lost Revenue
+        synonyms: [Unrecovered Revenue]
+      - name: Affected Enterprise Customers
+        expr: "COUNT(DISTINCT customer_id) FILTER (WHERE tier = 'Enterprise' AND has_nimbus_failure = 1)"
+        comment: "Distinct enterprise customers with at least one failed NimbusPay attempt during the configured outage window."
+        display_name: Affected Enterprise Customers
+        synonyms: [Impacted Enterprise Customers]
+
+gaps:
+  - type: data_quality
+    table: paygw.payments_gold.customer_outage_impact
+    column: estimated_lost_revenue
+    suggestion: "Do not use this column as verified lost revenue until its retry fanout and population reconcile with fact_orders. Customer 2425 has four failed NimbusPay attempts at 634.60 each; the impact table reports 2538.40 for that one order."
+  - type: data_quality
+    table: paygw.payments_gold.fact_orders
+    column: order_date
+    suggestion: "fact_orders has no rows for 2026-10-23, while daily_sales contains 520 orders and 173792.60 revenue for that date. Use daily_sales for the complete daily series; do not claim the fact_orders gap is fixed."
+  - type: reconciliation
+    table: paygw.payments_gold.customer_outage_impact
+    column: outage_orders
+    suggestion: "The impact table reports 93 customers, 95 orders, and 43492.42 estimated lost revenue. A deduplicated fact_orders calculation for failed NimbusPay orders with no successful attempt returns 38 customers, 38 orders, 11389.72, including one enterprise customer. Keep the two definitions separate pending reconciliation."
+  - type: business_semantics
+    table: paygw.payments_gold.daily_sales
+    column: revenue
+    suggestion: "Confirm whether the requested Revenue and Lost Revenue should retain the existing daily_sales definitions. Revenue includes all order amounts; lost_revenue includes orders with any failed attempt, even if they later succeeded."
+  - type: business_semantics
+    table: paygw.payments_gold.customer_outage_impact
+    column: downgraded
+    suggestion: "The outage impact table records zero downgraded customers, despite the project story expecting downgrades. The dashboard must show the observed zero and should not imply that downgrades occurred."
+  - type: modeling
+    table: paygw.payments_gold.gateway_health_hourly
+    column: gateway
+    suggestion: "Date/hour/gateway payment measures and order-grain revenue/customer measures have different grains. Keep them in separate metric views and bind dashboard filters only to datasets that expose each field."

@@ -1,0 +1,211 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 6664 >>
+stream
+q
+1.000 1.000 1.000 rg
+0 0 842 595 re f
+Q
+BT /F2 16 Tf 0.090 0.216 0.369 rg 1 0 0 1 32 558 Tm (PAYMENTS LAKEHOUSE | STEP 1) Tj ET
+BT /F1 9.5 Tf 0.322 0.380 0.463 rg 1 0 0 1 32 540 Tm (Workspace access, local setup, historical file generation, and Unity Catalog landing upload) Tj ET
+BT /F1 8 Tf 0.482 0.357 0.071 rg 1 0 0 1 32 523 Tm (Historical Step 1 flow | current local files also include two add-day files created later in Step 4) Tj ET
+q
+0.949 0.965 0.984 rg
+0.847 0.882 0.925 RG
+0.8 w
+24 94 386 414 re B
+Q
+q
+0.941 0.969 0.961 rg
+0.835 0.898 0.875 RG
+0.8 w
+432 94 386 414 re B
+Q
+BT /F2 10 Tf 0.208 0.412 0.659 rg 1 0 0 1 40 490 Tm (LOCAL PROJECT WORKSPACE) Tj ET
+BT /F2 10 Tf 0.157 0.451 0.365 rg 1 0 0 1 448 490 Tm (DATABRICKS WORKSPACE) Tj ET
+q
+1.000 1.000 1.000 rg
+0.788 0.831 0.882 RG
+0.8 w
+40 397 354 77 re B
+Q
+q
+0.208 0.412 0.659 rg
+40 469 354 5 re f
+Q
+BT /F2 10 Tf 0.090 0.216 0.369 rg 1 0 0 1 52 452 Tm (1. Project requirements and access inputs) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 435.0 Tm (PROJECT.md and user-provided workspace settings) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 423.8 Tm (Profile config: %USERPROFILE%\\.databrickscfg) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 412.6 Tm (Requested profile was unavailable; approved profile: mydefault_ai) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 401.4 Tm (Credentials stay local and are not included in this diagram) Tj ET
+q
+1.000 1.000 1.000 rg
+0.788 0.831 0.882 RG
+0.8 w
+448 397 354 77 re B
+Q
+q
+0.157 0.451 0.365 rg
+448 469 354 5 re f
+Q
+BT /F2 10 Tf 0.090 0.216 0.369 rg 1 0 0 1 460 452 Tm (1. Verify workspace access) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 435.0 Tm (Databricks CLI: list profile, verify identity, find warehouse) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 423.8 Tm (Host: dbc-cce953ec-20db.cloud.databricks.com) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 412.6 Tm (User: vijaykumar.oracle@gmail.com) Tj ET
+BT /F1 8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 401.4 Tm (Warehouse: Serverless Starter Warehouse) Tj ET
+q
+0.208 0.412 0.659 RG
+1.6 w
+394 435 m 448 435 l S
+Q
+q
+0.208 0.412 0.659 rg
+448 435 m 441 439 l 441 431 l h f
+Q
+q
+1.000 1.000 1.000 rg
+0.788 0.831 0.882 RG
+0.8 w
+40 276 354 98 re B
+Q
+q
+0.208 0.412 0.659 rg
+40 369 354 5 re f
+Q
+BT /F2 10 Tf 0.090 0.216 0.369 rg 1 0 0 1 52 352 Tm (2. Prepare local Python environment) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 335.0 Tm (Python 3.12.10 and pip) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 323.8 Tm (requirements.txt -> .venv) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 312.6 Tm (Installed: databricks-connect 17.3.17, Faker, pandas) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 301.4 Tm (Generator: src\\data_gen\\generate.py) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 290.2 Tm (Output directory: .landing-local) Tj ET
+q
+1.000 1.000 1.000 rg
+0.788 0.831 0.882 RG
+0.8 w
+448 276 354 98 re B
+Q
+q
+0.157 0.451 0.365 rg
+448 369 354 5 re f
+Q
+BT /F2 10 Tf 0.090 0.216 0.369 rg 1 0 0 1 460 352 Tm (2. Create Unity Catalog landing resources) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 335.0 Tm (SQL: CREATE CATALOG IF NOT EXISTS paygw) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 323.8 Tm (Catalog: paygw) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 312.6 Tm (Base schema: paygw.paygw_schema) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 301.4 Tm (Managed volume: paygw.paygw_schema.landing) Tj ET
+BT /F1 8.2 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 290.2 Tm (Landing path: /Volumes/paygw/paygw_schema/landing) Tj ET
+q
+0.208 0.412 0.659 RG
+1.6 w
+217 397 m 217 378 l S
+Q
+q
+0.208 0.412 0.659 rg
+217 378 m 213 385 l 221 385 l h f
+Q
+q
+0.208 0.412 0.659 RG
+1.6 w
+625 397 m 625 378 l S
+Q
+q
+0.208 0.412 0.659 rg
+625 378 m 621 385 l 629 385 l h f
+Q
+q
+1.000 1.000 1.000 rg
+0.788 0.831 0.882 RG
+0.8 w
+40 112 354 136 re B
+Q
+q
+0.208 0.412 0.659 rg
+40 243 354 5 re f
+Q
+BT /F2 10 Tf 0.090 0.216 0.369 rg 1 0 0 1 52 226 Tm (3. Generate historical multipart CSV files) Tj ET
+BT /F1 7.6 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 209.0 Tm (Command: python src\\data_gen\\generate.py --mode historical) Tj ET
+BT /F1 7.6 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 197.8 Tm (--output .landing-local) Tj ET
+BT /F1 7.6 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 186.6 Tm (manifest.txt records dates, outage window, and row totals) Tj ET
+BT /F1 7.6 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 175.4 Tm (products\\part-0001.csv \(40 rows\)) Tj ET
+BT /F1 7.6 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 164.2 Tm (customers\\part-0001.csv through part-0002.csv \(5,080 rows\)) Tj ET
+BT /F1 7.6 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 153.0 Tm (orders\\part-0001.csv through part-0010.csv \(27,297 rows\)) Tj ET
+BT /F1 7.6 Tf 0.133 0.188 0.278 rg 1 0 0 1 52 141.8 Tm (payments\\part-0001.csv through part-0010.csv \(28,832 attempts\)) Tj ET
+q
+1.000 1.000 1.000 rg
+0.788 0.831 0.882 RG
+0.8 w
+448 112 354 136 re B
+Q
+q
+0.157 0.451 0.365 rg
+448 243 354 5 re f
+Q
+BT /F2 10 Tf 0.090 0.216 0.369 rg 1 0 0 1 460 226 Tm (3. Upload files and verify in Catalog Explorer) Tj ET
+BT /F1 7.8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 209.0 Tm (CLI: databricks fs cp -r .landing-local) Tj ET
+BT /F1 7.8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 197.8 Tm (  dbfs:/Volumes/paygw/paygw_schema/landing --overwrite) Tj ET
+BT /F1 7.8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 186.6 Tm (Remote folders: products, customers, orders, payments) Tj ET
+BT /F1 7.8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 175.4 Tm (Historical part counts: 1, 2, 10, and 10 respectively) Tj ET
+BT /F1 7.8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 164.2 Tm (Verify catalog, schema, volume, folders, and CSV parts) Tj ET
+BT /F1 7.8 Tf 0.133 0.188 0.278 rg 1 0 0 1 460 153.0 Tm (Warehouse/profile configure access; data lands in the volume) Tj ET
+q
+0.208 0.412 0.659 RG
+1.6 w
+217 276 m 217 256 l S
+Q
+q
+0.208 0.412 0.659 rg
+217 256 m 213 263 l 221 263 l h f
+Q
+q
+0.208 0.412 0.659 RG
+1.6 w
+625 276 m 625 256 l S
+Q
+q
+0.208 0.412 0.659 rg
+625 256 m 621 263 l 629 263 l h f
+Q
+q
+0.208 0.412 0.659 RG
+1.6 w
+394 180 m 448 180 l S
+Q
+q
+0.208 0.412 0.659 rg
+448 180 m 441 184 l 441 176 l h f
+Q
+BT /F2 9 Tf 0.090 0.216 0.369 rg 1 0 0 1 32 78 Tm (Step 1 outputs) Tj ET
+BT /F1 8.5 Tf 0.322 0.380 0.463 rg 1 0 0 1 105 78 Tm (Local source files + managed UC landing volume + verified outage/quality story numbers.) Tj ET
+BT /F1 7.8 Tf 0.322 0.380 0.463 rg 1 0 0 1 32 59 Tm (Later additions \(not Step 1\): profile_raw.py \(Step 2\), databricks.yml and pipeline/job YAML \(Steps 3-4\).) Tj ET
+BT /F1 7.8 Tf 0.482 0.357 0.071 rg 1 0 0 1 32 40 Tm (Current local/volume state also has part-20261023-0001.csv in orders and payments, added during Step 4.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000006966 00000 n 
+0000007036 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7111
+%%EOF

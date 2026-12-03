@@ -1,0 +1,113 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 5214 >>
+stream
+0.96 0.97 0.99 rg 0 0 792 612 re f
+0.08 0.16 0.29 rg 0 552 792 60 re f
+BT /F2 17 Tf 1 1 1 rg 1 0 0 1 30 585 Tm (PAYMENTS LAKEHOUSE  /  STAGE 2) Tj ET
+BT /F2 10 Tf 0.78 0.88 0.96 rg 1 0 0 1 30 565 Tm (RAW DATA PROFILING FLOW) Tj ET
+BT /F1 10 Tf 0.12 0.18 0.27 rg 1 0 0 1 30 532 Tm (Local profiling of Stage 1 source files; findings are recorded in the Step 2 log.) Tj ET
+1 1 1 rg 28 338 166 180 re f
+0.9 w 0.78 0.83 0.89 RG 28 338 166 180 re S
+0.1 0.2 0.34 rg 28 489 166 29 re f
+0.21 0.6 0.65 rg 28 489 5 29 re f
+BT /F2 9.5 Tf 1 1 1 rg 1 0 0 1 40 499 Tm (1 / INPUT FILES) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 469 Tm (Step 1 local copy:) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 452 Tm (.landing-local/) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 435 Tm (products: 40 rows) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 418 Tm (customers: 5,080 rows) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 401 Tm (orders: 27,297 rows) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 384 Tm (payments: 28,832 rows) Tj ET
+1 1 1 rg 218 338 166 180 re f
+0.9 w 0.78 0.83 0.89 RG 218 338 166 180 re S
+0.1 0.2 0.34 rg 218 489 166 29 re f
+0.36 0.53 0.84 rg 218 489 5 29 re f
+BT /F2 9.5 Tf 1 1 1 rg 1 0 0 1 230 499 Tm (2 / PROFILE SCRIPT) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 230 469 Tm (Run from project root:) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 230 452 Tm (python src/data_gen/) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 230 435 Tm (profile_raw.py) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 230 418 Tm (Reads and concatenates) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 230 401 Tm (all CSV part files with) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 230 384 Tm (pandas.) Tj ET
+1 1 1 rg 408 338 166 180 re f
+0.9 w 0.78 0.83 0.89 RG 408 338 166 180 re S
+0.1 0.2 0.34 rg 408 489 166 29 re f
+0.89 0.6 0.27 rg 408 489 5 29 re f
+BT /F2 9.5 Tf 1 1 1 rg 1 0 0 1 420 499 Tm (3 / PROFILE) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 420 469 Tm (Counts and distributions) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 420 452 Tm (Date, amount, latency) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 420 435 Tm (ranges and quantiles) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 420 418 Tm (Customer CDC operations) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 420 401 Tm (Order quality indicators) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 420 384 Tm (Payment status/attempts) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 420 367 Tm (Outage rate and latency) Tj ET
+1 1 1 rg 598 338 166 180 re f
+0.9 w 0.78 0.83 0.89 RG 598 338 166 180 re S
+0.1 0.2 0.34 rg 598 489 166 29 re f
+0.69 0.46 0.76 rg 598 489 5 29 re f
+BT /F2 9.5 Tf 1 1 1 rg 1 0 0 1 610 499 Tm (4 / RECORD) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 610 469 Tm (JSON profile printed to) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 610 452 Tm (the terminal.) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 610 435 Tm (Review and record results) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 610 418 Tm (in step2_log installation.md) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 610 401 Tm (Use the log's Catalog) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 610 384 Tm (Explorer checklist.) Tj ET
+2 w 0.13 0.55 0.63 RG 197 428 m 209 428 l S
+0.13 0.55 0.63 rg 208 433 m 216 428 l 208 423 l h f
+2 w 0.13 0.55 0.63 RG 387 428 m 399 428 l S
+0.13 0.55 0.63 rg 398 433 m 406 428 l 398 423 l h f
+2 w 0.13 0.55 0.63 RG 577 428 m 589 428 l S
+0.13 0.55 0.63 rg 588 433 m 596 428 l 588 423 l h f
+1 1 1 rg 28 128 360 178 re f
+0.9 w 0.78 0.83 0.89 RG 28 128 360 178 re S
+0.1 0.2 0.34 rg 28 280 360 26 re f
+BT /F2 9.5 Tf 1 1 1 rg 1 0 0 1 40 289 Tm (OUTAGE WINDOW PROFILE) Tj ET
+BT /F1 9 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 260 Tm (2026-09-24, 10:00-15:00 UTC) Tj ET
+BT /F1 9 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 242 Tm (NimbusPay: 118 of 152 failed \(77.63%\).) Tj ET
+BT /F1 8.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 224 Tm (Median latency: 2,297.3 ms; normal failure rate: 5.76%.) Tj ET
+BT /F1 8.6 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 206 Tm (CedarPay and OrbitPay had no failures in this window.) Tj ET
+1 1 1 rg 404 128 360 178 re f
+0.9 w 0.78 0.83 0.89 RG 404 128 360 178 re S
+0.1 0.2 0.34 rg 404 280 360 26 re f
+BT /F2 9.5 Tf 1 1 1 rg 1 0 0 1 416 289 Tm (SOURCE AND SCOPE) Tj ET
+BT /F1 8.7 Tf 0.12 0.18 0.27 rg 1 0 0 1 416 260 Tm (Profiler reads local .landing-local CSV parts,) Tj ET
+BT /F1 8.7 Tf 0.12 0.18 0.27 rg 1 0 0 1 416 242 Tm (not the Unity Catalog volume directly.) Tj ET
+BT /F1 8.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 416 224 Tm (JSON is printed to the terminal; use the log's) Tj ET
+BT /F1 8.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 416 206 Tm (Catalog Explorer checklist for visual verification.) Tj ET
+BT /F1 8.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 416 184 Tm (The profiling run creates or changes no Unity) Tj ET
+BT /F1 8.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 416 166 Tm (Catalog objects and does not write to the volume.) Tj ET
+0.8 w 0.78 0.83 0.89 RG 28 103 m 764 103 l S
+BT /F1 8.2 Tf 0.31 0.38 0.47 rg 1 0 0 1 30 82 Tm (Stage 1 upload: /Volumes/paygw/paygw_schema/landing) Tj ET
+BT /F1 8.2 Tf 0.31 0.38 0.47 rg 1 0 0 1 30 66 Tm (Stage 2 profiler input: local .landing-local/ CSV files. No Databricks data write occurs during profiling.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5667
+%%EOF

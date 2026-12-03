@@ -1,0 +1,22 @@
+resources:
+  pipelines:
+    payments_medallion:
+      name: payments_medallion
+      catalog: ${var.catalog}
+      target: payments_bronze
+      serverless: true
+      continuous: false
+      channel: CURRENT
+      root_path: ../src/pipelines/payments_medallion
+      libraries:
+        - glob:
+            include: ../src/pipelines/payments_medallion/transformations/**
+      configuration:
+        landing_path: ${var.landing_path}
+        bronze_schema: ${var.bronze_schema}
+        silver_schema: ${var.silver_schema}
+        gold_schema: ${var.gold_schema}
+        outage_start: ${var.outage_start}
+        outage_end: ${var.outage_end}
+        impact_window_days: ${var.impact_window_days}
+        max_order_loss_pct: ${var.max_order_loss_pct}

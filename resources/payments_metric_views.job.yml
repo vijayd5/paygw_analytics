@@ -1,0 +1,34 @@
+resources:
+  jobs:
+    payments_metric_views:
+      name: Payments Lakehouse Metric Views
+      max_concurrent_runs: 1
+      tags:
+        aidevkit_project: payments_lakehouse
+      tasks:
+        - task_key: create_outage_order_outcomes_base
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../payments_gold_output_metric_views/run_20261123_175151/outage_order_outcomes_base.sql
+        - task_key: create_sales_revenue_metrics
+          depends_on:
+            - task_key: create_outage_order_outcomes_base
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../payments_gold_output_metric_views/run_20261123_175151/sales_revenue_metrics.sql
+        - task_key: create_payment_health_metrics
+          depends_on:
+            - task_key: create_sales_revenue_metrics
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../payments_gold_output_metric_views/run_20261123_175151/payment_health_metrics.sql
+        - task_key: create_outage_impact_metrics
+          depends_on:
+            - task_key: create_payment_health_metrics
+          sql_task:
+            warehouse_id: ${var.warehouse_id}
+            file:
+              path: ../payments_gold_output_metric_views/run_20261123_175151/outage_impact_metrics.sql

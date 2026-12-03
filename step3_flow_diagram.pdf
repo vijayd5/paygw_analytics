@@ -1,0 +1,142 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 792 612] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 6753 >>
+stream
+0.96 0.97 0.99 rg 0 0 792 612 re f
+0.08 0.16 0.29 rg 0 552 792 60 re f
+BT /F2 17 Tf 1 1 1 rg 1 0 0 1 30 585 Tm (PAYMENTS LAKEHOUSE  /  STAGE 3) Tj ET
+BT /F2 9.5 Tf 0.78 0.88 0.96 rg 1 0 0 1 30 565 Tm (MEDALLION PIPELINE: DEFINE  >  VALIDATE  >  DEV DEPLOY  >  VALIDATE-ONLY) Tj ET
+BT /F1 9.2 Tf 0.12 0.18 0.27 rg 1 0 0 1 30 534 Tm (This diagram separates successful pipeline analysis from data processing, which was not run in Stage 3.) Tj ET
+1 1 1 rg 28 374 166 146 re f
+0.9 w 0.78 0.83 0.89 RG 28 374 166 146 re S
+0.1 0.2 0.34 rg 28 493 166 27 re f
+0.21 0.6 0.65 rg 28 493 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 39 502 Tm (1 / LOCAL BUNDLE) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 475 Tm (payments_lakehouse) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 460 Tm (databricks.yml) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 445 Tm (pipeline resource YAML) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 430 Tm (13 SQL transformations) Tj ET
+1 1 1 rg 218 374 166 146 re f
+0.9 w 0.78 0.83 0.89 RG 218 374 166 146 re S
+0.1 0.2 0.34 rg 218 493 166 27 re f
+0.36 0.53 0.84 rg 218 493 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 229 502 Tm (2 / STRICT VALIDATION) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 475 Tm (dev target: PASSED) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 460 Tm (prod target: PASSED) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 445 Tm (Both strict validations) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 430 Tm (Prod not deployed) Tj ET
+1 1 1 rg 408 374 166 146 re f
+0.9 w 0.78 0.83 0.89 RG 408 374 166 146 re S
+0.1 0.2 0.34 rg 408 493 166 27 re f
+0.89 0.6 0.27 rg 408 493 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 419 502 Tm (3 / DEV DEPLOYMENT) Tj ET
+BT /F1 7.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 475 Tm (target: dev only) Tj ET
+BT /F1 7.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 460 Tm (pipeline resource created) Tj ET
+BT /F1 7.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 445 Tm ([dev vijaykumar_oracle]) Tj ET
+BT /F1 7.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 430 Tm (payments_medallion) Tj ET
+BT /F1 7.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 415 Tm (ID: 06704928-69dc-45d2-) Tj ET
+BT /F1 7.4 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 400 Tm (99ab-3b4d614b7cab) Tj ET
+1 1 1 rg 598 374 166 146 re f
+0.9 w 0.78 0.83 0.89 RG 598 374 166 146 re S
+0.1 0.2 0.34 rg 598 493 166 27 re f
+0.69 0.46 0.76 rg 598 493 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 609 502 Tm (4 / VALIDATE-ONLY) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 475 Tm (Earlier SQL issues fixed) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 460 Tm (Final update completed) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 445 Tm (ID: 98129fff-a5d3-4222-) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 430 Tm (b49a-7d9dbb9a00f2) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 415 Tm (Graph analysis passed) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 400 Tm (No data was processed) Tj ET
+2 w 0.13 0.55 0.63 RG 197 444 m 209 444 l S
+0.13 0.55 0.63 rg 208 449 m 216 444 l 208 439 l h f
+2 w 0.13 0.55 0.63 RG 387 444 m 399 444 l S
+0.13 0.55 0.63 rg 398 449 m 406 444 l 398 439 l h f
+2 w 0.13 0.55 0.63 RG 577 444 m 589 444 l S
+0.13 0.55 0.63 rg 588 449 m 596 444 l 588 439 l h f
+BT /F2 9.4 Tf 0.1 0.2 0.34 rg 1 0 0 1 30 345 Tm (CONFIGURED BRONZE - SILVER - GOLD FLOW \(SQL definitions only; not materialized in Stage 3\)) Tj ET
+1 1 1 rg 28 158 166 166 re f
+0.9 w 0.78 0.83 0.89 RG 28 158 166 166 re S
+0.1 0.2 0.34 rg 28 297 166 27 re f
+0.21 0.6 0.65 rg 28 297 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 39 306 Tm (LANDING) Tj ET
+BT /F1 7.7 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 279 Tm (CSV sources at) Tj ET
+BT /F1 7.7 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 264 Tm (/Volumes/paygw/) Tj ET
+BT /F1 7.7 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 249 Tm (paygw_schema/landing) Tj ET
+BT /F1 7.7 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 234 Tm (products, customers,) Tj ET
+BT /F1 7.7 Tf 0.12 0.18 0.27 rg 1 0 0 1 38 219 Tm (orders, payments) Tj ET
+1 1 1 rg 218 158 166 166 re f
+0.9 w 0.78 0.83 0.89 RG 218 158 166 166 re S
+0.1 0.2 0.34 rg 218 297 166 27 re f
+0.36 0.53 0.84 rg 218 297 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 229 306 Tm (BRONZE) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 279 Tm (Auto Loader streaming) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 264 Tm (products_raw) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 249 Tm (customers_cdc_raw) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 234 Tm (orders_raw, payments_raw) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 219 Tm (Preserve source_file) Tj ET
+BT /F1 7.5 Tf 0.12 0.18 0.27 rg 1 0 0 1 228 204 Tm (and arrival_time) Tj ET
+1 1 1 rg 408 158 166 166 re f
+0.9 w 0.78 0.83 0.89 RG 408 158 166 166 re S
+0.1 0.2 0.34 rg 408 297 166 27 re f
+0.89 0.6 0.27 rg 408 297 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 419 306 Tm (SILVER) Tj ET
+BT /F1 7.3 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 279 Tm (Typed and cleaned) Tj ET
+BT /F1 7.3 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 264 Tm (orders/payments rules) Tj ET
+BT /F1 7.3 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 249 Tm (drop invalid rows) Tj ET
+BT /F1 7.3 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 234 Tm (customers_history) Tj ET
+BT /F1 7.3 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 219 Tm (AUTO CDC / SCD Type 2) Tj ET
+BT /F1 7.3 Tf 0.12 0.18 0.27 rg 1 0 0 1 418 204 Tm (Order loss over 5% fails) Tj ET
+1 1 1 rg 598 158 166 166 re f
+0.9 w 0.78 0.83 0.89 RG 598 158 166 166 re S
+0.1 0.2 0.34 rg 598 297 166 27 re f
+0.69 0.46 0.76 rg 598 297 5 27 re f
+BT /F2 8.6 Tf 1 1 1 rg 1 0 0 1 609 306 Tm (GOLD) Tj ET
+BT /F1 7.2 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 279 Tm (daily_sales) Tj ET
+BT /F1 7.2 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 264 Tm (gateway_health_hourly) Tj ET
+BT /F1 7.2 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 249 Tm (customer_outage_impact) Tj ET
+BT /F1 7.2 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 234 Tm (fact_orders) Tj ET
+BT /F1 7.2 Tf 0.12 0.18 0.27 rg 1 0 0 1 608 219 Tm (Materialized-view defs) Tj ET
+2 w 0.13 0.55 0.63 RG 197 237 m 209 237 l S
+0.13 0.55 0.63 rg 208 242 m 216 237 l 208 232 l h f
+2 w 0.13 0.55 0.63 RG 387 237 m 399 237 l S
+0.13 0.55 0.63 rg 398 242 m 406 237 l 398 232 l h f
+2 w 0.13 0.55 0.63 RG 577 237 m 589 237 l S
+0.13 0.55 0.63 rg 588 242 m 596 237 l 588 232 l h f
+0.91 0.95 0.98 rg 28 62 736 72 re f
+0.9 w 0.7 0.79 0.87 RG 28 62 736 72 re S
+BT /F2 9.2 Tf 0.1 0.2 0.34 rg 1 0 0 1 40 116 Tm (STAGE 3 EXECUTION BOUNDARY) Tj ET
+BT /F1 8.2 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 97 Tm (Final validate-only update: COMPLETED. No successful incremental data update or full refresh ran;) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 81 Tm (Bronze/Silver/Gold tables were not materialized at this stage. No production deployment or destructive operation.) Tj ET
+BT /F1 8.1 Tf 0.12 0.18 0.27 rg 1 0 0 1 40 67 Tm (Step 4 was next for orchestration and incremental data loading.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+7206
+%%EOF

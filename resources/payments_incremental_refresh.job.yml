@@ -1,0 +1,16 @@
+resources:
+  jobs:
+    payments_incremental_refresh:
+      name: Payments Lakehouse Incremental Refresh
+      performance_target: STANDARD
+      max_concurrent_runs: 1
+      tags:
+        aidevkit_project: payments_lakehouse
+      email_notifications:
+        on_failure:
+          - ${var.alert_email}
+      tasks:
+        - task_key: refresh_payments_medallion
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.payments_medallion.id}
+            full_refresh: false

@@ -1,0 +1,56 @@
+bundle:
+  name: payments_lakehouse
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: paygw
+  base_schema:
+    default: paygw_schema
+  bronze_schema:
+    default: payments_bronze
+  silver_schema:
+    default: payments_silver
+  gold_schema:
+    default: payments_gold
+  warehouse_id:
+    default: a3e422e5251a901f
+  landing_path:
+    default: /Volumes/paygw/paygw_schema/landing
+  outage_start:
+    default: "2026-09-24 10:00:00"
+  outage_end:
+    default: "2026-09-24 15:00:00"
+  impact_window_days:
+    default: "14"
+  max_order_loss_pct:
+    default: "5"
+  alert_email:
+    default: vijaykumar.oracle@gmail.com
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      profile: mydefault_ai
+    variables:
+      catalog: paygw
+      base_schema: paygw_schema
+      bronze_schema: payments_bronze
+      silver_schema: payments_silver
+      gold_schema: payments_gold
+
+  prod:
+    mode: production
+    workspace:
+      profile: mydefault_ai
+      root_path: /Workspace/Users/vijaykumar.oracle@gmail.com/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: paygw
+      base_schema: paygw_schema
+      bronze_schema: payments_bronze
+      silver_schema: payments_silver
+      gold_schema: payments_gold

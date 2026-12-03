@@ -1,0 +1,31 @@
+object_type,layer,name,identifier,notes
+CATALOG,,paygw,paygw,Payments gateway lakehouse (DAB bundle project)
+SCHEMA,bronze,payments_bronze,paygw.payments_bronze,Raw layer (CDC + streaming raws)
+SCHEMA,silver,payments_silver,paygw.payments_silver,Silver layer + reconciliation view
+SCHEMA,gold,payments_gold,paygw.payments_gold,Gold facts + outage impact metrics
+PIPELINE,,payments_medallion,pipeline 06704928-69dc-45d2-99ab-3b4d614b7cab,[dev vijaykumar_oracle] deployment - ADVANCED edition - dev mode - 2 completed updates (2026-11-23)
+PIPELINE_FILE,bronze,payments_raw.sql,src/pipelines/payments_medallion/transformations/bronze/payments_raw.sql,Raw payments ingest
+PIPELINE_FILE,bronze,orders_raw.sql,src/pipelines/payments_medallion/transformations/bronze/orders_raw.sql,Raw orders ingest
+PIPELINE_FILE,bronze,customers_cdc_raw.sql,src/pipelines/payments_medallion/transformations/bronze/customers_cdc_raw.sql,CDC customers ingest
+PIPELINE_FILE,bronze,products_raw.sql,src/pipelines/payments_medallion/transformations/bronze/products_raw.sql,Raw products ingest
+PIPELINE_FILE,silver,payments.sql,src/pipelines/payments_medallion/transformations/silver/payments.sql,Silver payments
+PIPELINE_FILE,silver,orders.sql,src/pipelines/payments_medallion/transformations/silver/orders.sql,Silver orders
+PIPELINE_FILE,silver,products.sql,src/pipelines/payments_medallion/transformations/silver/products.sql,Silver products
+PIPELINE_FILE,silver,customers_history.sql,src/pipelines/payments_medallion/transformations/silver/customers_history.sql,SCD history view
+PIPELINE_FILE,silver,orders_reconciliation.sql,src/pipelines/payments_medallion/transformations/silver/orders_reconciliation.sql,Orders-payments reconciliation
+PIPELINE_FILE,gold,fact_orders.sql,src/pipelines/payments_medallion/transformations/gold/fact_orders.sql,Order fact
+PIPELINE_FILE,gold,daily_sales.sql,src/pipelines/payments_medallion/transformations/gold/daily_sales.sql,Daily sales summary
+PIPELINE_FILE,gold,customer_outage_impact.sql,src/pipelines/payments_medallion/transformations/gold/customer_outage_impact.sql,Outage impact per customer
+PIPELINE_FILE,gold,gateway_health_hourly.sql,src/pipelines/payments_medallion/transformations/gold/gateway_health_hourly.sql,Gateway health hourly
+TABLE,bronze,payments_raw + orders_raw + payments raws + cdc,paygw.payments_bronze.*,9 objects (4 published tables + 4 backing + event_log)
+TABLE,silver,payments + orders + products + customers_history + reconciliation,paygw.payments_silver.*,9 objects (5 published + backing)
+TABLE,gold,fact_orders + daily_sales + customer_outage_impact + gateway_health_hourly + 3 metric views,paygw.payments_gold.*,13 objects (7 published + backing)
+VOLUME,,paygw_schema landing,paygw.paygw_schema (landing path),Landing zone for source files (config landing_path in databricks.yml)
+DAB,,databricks.yml,databricks.yml,Bundle definition (jobs + pipeline + dashboard + outage config)
+JOB,,payments_metric_views,resources/payments_metric_views.job.yml,Metric views refresh job
+JOB,,payments_incremental_refresh,resources/payments_incremental_refresh.job.yml,Incremental refresh job
+DASHBOARD,,Payments Gateway Outage,resources/payments_outage_dashboard.dashboard.yml,Deployed [dev] dashboard
+DATA_ROOM,,Payment Performance and Revenue Insights,workspace data room,Genie data room over gold tables
+SEED_CSV,,landing-local source files,.landing-local/,Local landing source parts (orders etc. + manifest.txt)
+DOC,,PROJECT.md + README.md + step logs + flow diagrams (4),PROJECT.md etc.,Project docs and step-by-step installation logs
+METRIC_VIEWS,,payments_gold_output_metric_views,payments_gold_output_metric_views/,Generated metric view definitions (latest run 20261123_175151)

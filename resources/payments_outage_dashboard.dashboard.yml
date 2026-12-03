@@ -1,0 +1,8 @@
+resources:
+  dashboards:
+    payments_outage_dashboard:
+      display_name: Payments Gateway Outage
+      file_path: ../src/dashboards/payments_outage_dashboard.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${var.gold_schema}
